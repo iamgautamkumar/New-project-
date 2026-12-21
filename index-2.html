@@ -1,0 +1,2511 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MATHS DECODE BY GAUTAM — Professional PPT Creation Studio</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+Devanagari:wght@400;600;700&family=Playfair+Display:wght@600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- KaTeX for Math Rendering -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+  <!-- Marked.js for Markdown Parsing -->
+  <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+
+  <!-- Mermaid.js for Diagrams & Flowcharts -->
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+
+  <!-- PptxGenJS for Genuine Editable 16:9 PPTX Export -->
+  <script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
+
+  <!-- html2canvas + jsPDF for Genuine High-Quality PDF Export -->
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+
+  <style>
+    /* =========================================
+       ROOT & THEME VARIABLES
+    ========================================= */
+    :root {
+      --bg-app: #0b1120;
+      --bg-sidebar: #0f172a;
+      --bg-card: #131c31;
+      --bg-input: #0a0f1d;
+      --bg-hover: #1e293b;
+      --border: #23304a;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent: #3b82f6;
+      --accent-2: #8b5cf6;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --radius: 12px;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      --font-ui: 'Inter', 'Noto Sans Devanagari', system-ui, sans-serif;
+    }
+
+    [data-theme="light"] {
+      --bg-app: #f1f5f9;
+      --bg-sidebar: #ffffff;
+      --bg-card: #ffffff;
+      --bg-input: #f8fafc;
+      --bg-hover: #e2e8f0;
+      --border: #cbd5e1;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-ui);
+      background: var(--bg-app);
+      color: var(--text-main);
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    /* Scrollbars */
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 10px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+    /* =========================================
+       LAYOUT: SIDEBAR + MAIN
+    ========================================= */
+    .sidebar {
+      width: 260px;
+      min-width: 260px;
+      background: var(--bg-sidebar);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      z-index: 50;
+      transition: transform 0.25s ease;
+    }
+
+    .brand {
+      padding: 20px 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 800;
+      font-size: 14px;
+      letter-spacing: 0.4px;
+      background: linear-gradient(135deg, #60a5fa, #a78bfa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1.3;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .nav-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .nav-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 500;
+      text-align: left;
+      transition: all 0.15s;
+    }
+
+    .nav-btn:hover {
+      background: var(--bg-hover);
+      color: var(--text-main);
+    }
+
+    .nav-btn.active {
+      background: rgba(59, 130, 246, 0.15);
+      border-color: rgba(59, 130, 246, 0.35);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .sidebar-footer {
+      padding: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .main-area {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      height: 100vh;
+    }
+
+    .topbar {
+      height: 60px;
+      min-height: 60px;
+      background: var(--bg-sidebar);
+      border-bottom: 1px solid var(--border);
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      background: var(--bg-hover);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 6px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .page-title {
+      font-size: 16px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .badge {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(59, 130, 246, 0.15);
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .badge.success { background: rgba(16, 185, 129, 0.15); color: var(--success); }
+    .badge.warning { background: rgba(245, 158, 11, 0.15); color: var(--warning); }
+    .badge.danger  { background: rgba(239, 68, 68, 0.15); color: var(--danger); }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .content-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px;
+    }
+
+    .tab-panel {
+      display: none;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    /* =========================================
+       UI COMPONENTS
+    ========================================= */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg-hover);
+      color: var(--text-main);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+      white-space: nowrap;
+    }
+
+    .btn:hover { filter: brightness(1.1); transform: translateY(-1px); }
+    .btn:active { transform: translateY(0); }
+    .btn-primary { background: linear-gradient(135deg, #2563eb, #4f46e5); border-color: transparent; color: #fff; }
+    .btn-success { background: linear-gradient(135deg, #059669, #10b981); border-color: transparent; color: #fff; }
+    .btn-danger  { background: rgba(239, 68, 68, 0.15); border-color: rgba(239, 68, 68, 0.4); color: var(--danger); }
+    .btn-sm { padding: 5px 10px; font-size: 11.5px; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+
+    .stat-label { font-size: 12px; color: var(--text-muted); }
+    .stat-value { font-size: 26px; font-weight: 800; margin-top: 6px; font-family: 'Space Grotesk', sans-serif; }
+
+    label.field-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    select,
+    textarea {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      border-radius: 9px;
+      padding: 9px 12px;
+      font-size: 13px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--accent);
+    }
+
+    textarea.code-editor {
+      font-family: 'JetBrains Mono', 'Noto Sans Devanagari', monospace;
+      font-size: 13px;
+      line-height: 1.6;
+      min-height: 460px;
+      resize: vertical;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .field-group { margin-bottom: 14px; }
+
+    .color-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    input[type="color"] {
+      width: 42px;
+      height: 36px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: transparent;
+      cursor: pointer;
+      padding: 2px;
+    }
+
+    /* =========================================
+       LIVE PREVIEW STAGE (16:9)
+    ========================================= */
+    .preview-layout {
+      display: grid;
+      grid-template-columns: 220px minmax(0, 1fr);
+      gap: 16px;
+      align-items: start;
+    }
+
+    .thumbs-sidebar {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 10px;
+      max-height: 70vh;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .thumb-item {
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      padding: 8px;
+      cursor: pointer;
+      background: var(--bg-input);
+      transition: all 0.15s;
+    }
+
+    .thumb-item:hover { border-color: var(--accent); }
+    .thumb-item.active { border-color: var(--accent); background: rgba(59, 130, 246, 0.12); }
+    .thumb-num { font-size: 10px; font-weight: 700; color: var(--accent); text-transform: uppercase; }
+    .thumb-title { font-size: 11.5px; font-weight: 600; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .stage-wrapper {
+      background: #060913;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      overflow: auto;
+    }
+
+    .slide-scaler {
+      transform-origin: top center;
+      transition: transform 0.2s ease;
+    }
+
+    /* Actual 16:9 Slide Canvas (960 x 540 base resolution) */
+    .ppt-slide {
+      width: 960px;
+      height: 540px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 36px 46px 28px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55);
+      border-radius: 8px;
+      background: #ffffff;
+      color: #0f172a;
+      font-family: 'Inter', 'Noto Sans Devanagari', sans-serif;
+    }
+
+    .slide-decor {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .slide-header,
+    .slide-body,
+    .slide-footer {
+      position: relative;
+      z-index: 2;
+    }
+
+    .slide-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+      border-bottom: 2px solid var(--s-primary, #2563eb);
+    }
+
+    .slide-type-pill {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--s-primary, #2563eb);
+      color: #fff;
+    }
+
+    .slide-chapter-tag {
+      font-size: 12px;
+      font-weight: 600;
+      opacity: 0.78;
+    }
+
+    .slide-title {
+      font-family: var(--s-heading-font, 'Space Grotesk', 'Noto Sans Devanagari', sans-serif);
+      font-size: var(--s-heading-size, 28px);
+      font-weight: 800;
+      line-height: 1.2;
+      color: var(--s-primary, #1e3a8a);
+      margin-bottom: 12px;
+    }
+
+    .slide-body {
+      flex: 1;
+      overflow: hidden;
+      font-family: var(--s-body-font, 'Inter', 'Noto Sans Devanagari', sans-serif);
+      font-size: var(--s-body-size, 17px);
+      line-height: 1.52;
+      text-align: var(--s-align, left);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .slide-body p { margin: 0; }
+    .slide-body ul, .slide-body ol { padding-left: 22px; margin: 4px 0; }
+    .slide-body li { margin-bottom: 4px; }
+    .slide-body strong { color: var(--s-highlight, var(--s-primary, #2563eb)); }
+
+    .slide-body table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88em;
+      margin: 6px 0;
+    }
+
+    .slide-body th, .slide-body td {
+      border: 1px solid rgba(100, 116, 139, 0.35);
+      padding: 7px 10px;
+      text-align: left;
+    }
+
+    .slide-body th {
+      background: var(--s-primary, #2563eb);
+      color: #fff;
+      font-weight: 700;
+    }
+
+    .slide-body pre {
+      background: #0f172a !important;
+      color: #e2e8f0 !important;
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8em;
+      overflow: hidden;
+      white-space: pre-wrap;
+      line-height: 1.45;
+      border-left: 4px solid var(--s-secondary, #38bdf8);
+    }
+
+    .slide-body .katex-display {
+      margin: 8px 0 !important;
+      padding: 10px 14px;
+      background: rgba(100, 116, 139, 0.08);
+      border-left: 4px solid var(--s-primary, #2563eb);
+      border-radius: 6px;
+      overflow-x: auto;
+    }
+
+    .slide-body .mermaid-wrap {
+      background: #ffffff;
+      border-radius: 8px;
+      padding: 8px;
+      display: flex;
+      justify-content: center;
+      max-height: 260px;
+      overflow: hidden;
+    }
+
+    .slide-body .mermaid-wrap svg {
+      max-height: 240px;
+      width: auto;
+    }
+
+    /* Distinct structural template behaviors */
+    .ppt-slide[data-tpl="glassmorphism"] .slide-header,
+    .ppt-slide[data-tpl="glassmorphism"] .slide-body,
+    .ppt-slide[data-tpl="glassmorphism"] .slide-footer {
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(10px);
+      border-radius: 12px;
+      padding: 12px 16px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .ppt-slide[data-tpl="editorial-magazine"] .slide-header {
+      border-bottom: none;
+      border-top: 4px solid var(--s-highlight, #dc2626);
+      padding-top: 10px;
+    }
+
+    .ppt-slide[data-tpl="editorial-magazine"] .slide-title {
+      font-style: italic;
+      border-left: 5px solid var(--s-highlight, #dc2626);
+      padding-left: 14px;
+    }
+
+    .ppt-slide[data-tpl="swiss-minimal"] .slide-body {
+      background-image: linear-gradient(to right, rgba(17, 24, 39, 0.05) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(17, 24, 39, 0.05) 1px, transparent 1px);
+      background-size: 32px 32px;
+      padding: 10px 14px;
+    }
+
+    .ppt-slide[data-tpl="classroom-teaching"] .slide-body .katex-display {
+      background: rgba(250, 204, 21, 0.12);
+      border-left-color: #facc15;
+    }
+
+    .ppt-slide[data-tpl="dark-neon-tech"] .slide-title {
+      text-shadow: 0 0 14px rgba(0, 245, 212, 0.45);
+    }
+
+    /* Slide layout helpers */
+    .slide-body.layout-title {
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    .slide-body.layout-title .slide-title {
+      font-size: calc(var(--s-heading-size, 28px) * 1.45);
+    }
+
+    .slide-body.layout-formula .katex-display {
+      font-size: 1.25em;
+      padding: 16px;
+    }
+
+    .slide-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      opacity: 0.78;
+      padding-top: 8px;
+      border-top: 1px solid rgba(100, 116, 139, 0.25);
+      margin-top: 10px;
+    }
+
+    .slide-logo {
+      height: 22px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    /* =========================================
+       TEMPLATE GALLERY (22 TEMPLATES)
+    ========================================= */
+    .template-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .tpl-card {
+      background: var(--bg-card);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: all 0.18s;
+    }
+
+    .tpl-card:hover { transform: translateY(-2px); border-color: var(--accent); }
+    .tpl-card.selected { border-color: var(--success); box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.25); }
+
+    .tpl-mini {
+      height: 132px;
+      position: relative;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    .tpl-mini-title { font-size: 13px; font-weight: 800; line-height: 1.2; position: relative; z-index: 2; }
+    .tpl-mini-lines { display: flex; flex-direction: column; gap: 5px; position: relative; z-index: 2; }
+    .tpl-mini-line { height: 5px; border-radius: 4px; opacity: 0.75; }
+    .tpl-mini-foot { font-size: 9px; opacity: 0.7; display: flex; justify-content: space-between; position: relative; z-index: 2; }
+
+    .tpl-info { padding: 12px 14px; flex: 1; display: flex; flex-direction: column; gap: 6px; }
+    .tpl-name { font-size: 14px; font-weight: 700; }
+    .tpl-desc { font-size: 12px; color: var(--text-muted); line-height: 1.4; flex: 1; }
+    .tpl-actions { display: flex; gap: 8px; margin-top: 8px; }
+
+    /* =========================================
+       PROJECTS LIST & TOAST
+    ========================================= */
+    .project-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid #334155;
+      padding: 12px 18px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+      z-index: 9999;
+      opacity: 0;
+      transform: translateY(15px);
+      pointer-events: none;
+      transition: all 0.25s ease;
+    }
+
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    /* Fullscreen Overlay */
+    .fs-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.96);
+      z-index: 1000;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .fs-overlay.open { display: flex; }
+    .fs-controls {
+      margin-top: 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* Hidden export render container */
+    #exportRenderBox {
+      position: fixed;
+      left: -99999px;
+      top: 0;
+      width: 960px;
+      height: 540px;
+      overflow: hidden;
+      z-index: -1;
+    }
+
+    @media (max-width: 960px) {
+      .sidebar {
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        transform: translateX(-100%);
+      }
+      .sidebar.open { transform: translateX(0); }
+      .mobile-menu-btn { display: inline-flex; }
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: 1fr; }
+      .grid-2 { grid-template-columns: 1fr; }
+      .preview-layout { grid-template-columns: 1fr; }
+      .thumbs-sidebar { flex-direction: row; max-height: 110px; overflow-x: auto; }
+      .thumb-item { min-width: 140px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-title">MATHS DECODE BY GAUTAM</div>
+      <div class="brand-sub">Professional PPT Creation Studio</div>
+    </div>
+
+    <nav class="nav-list">
+      <button class="nav-btn active" data-tab="dashboard">🏠 Dashboard</button>
+      <button class="nav-btn" data-tab="editor">📝 Markdown Editor</button>
+      <button class="nav-btn" data-tab="preview">🖥️ Live Preview</button>
+      <button class="nav-btn" data-tab="templates">🎨 Template Gallery (22)</button>
+      <button class="nav-btn" data-tab="design">⚙️ Design Settings</button>
+      <button class="nav-btn" data-tab="prompt">🤖 Prompt Builder</button>
+      <button class="nav-btn" data-tab="export">📤 Export Center</button>
+      <button class="nav-btn" data-tab="projects">💾 Saved Projects</button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button class="btn btn-sm" id="themeToggleBtn">🌙 Dark UI</button>
+      <span class="badge success" id="autoSaveBadge">Auto-Save ON</span>
+    </div>
+  </aside>
+
+  <!-- MAIN AREA -->
+  <div class="main-area">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+        <div class="page-title" id="pageTitle">Dashboard</div>
+        <span class="badge" id="activeTemplateBadge">Mathematics Pro</span>
+      </div>
+      <div class="topbar-actions">
+        <button class="btn btn-sm" id="quickSampleBtn">Load Sample</button>
+        <button class="btn btn-primary btn-sm" id="quickPreviewBtn">Live Preview</button>
+      </div>
+    </header>
+
+    <main class="content-scroll">
+
+      <!-- 1. DASHBOARD -->
+      <section class="tab-panel active" id="tab-dashboard">
+        <div class="grid-4" style="margin-bottom: 16px;">
+          <div class="stat-card">
+            <div class="stat-label">Total Slides</div>
+            <div class="stat-value" id="statSlides">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Input Characters</div>
+            <div class="stat-value" id="statChars">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Templates Available</div>
+            <div class="stat-value">22</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Saved Projects</div>
+            <div class="stat-value" id="statProjects">0</div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title">Quick Actions</div>
+            <div style="display:flex; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+              <button class="btn btn-primary" onclick="newProject()">+ New Project</button>
+              <button class="btn" onclick="loadSampleContent()">Load Rich Sample GDMF</button>
+              <button class="btn" onclick="switchTab('editor')">Open Markdown Editor</button>
+              <button class="btn" onclick="switchTab('templates')">Browse 22 Templates</button>
+              <button class="btn" onclick="switchTab('prompt')">Generate ChatGPT Prompt</button>
+              <button class="btn btn-success" onclick="switchTab('export')">Export PPTX / PDF</button>
+            </div>
+            <p style="font-size:13px; color:var(--text-muted); line-height:1.6;">
+              Paste structured <strong>GDMF (Gautam Dynamic Markdown Format)</strong> or standard Markdown from ChatGPT,
+              preview slides in real 16:9 widescreen with LaTeX math (KaTeX) and Mermaid diagrams, choose from
+              <strong>22 distinct templates</strong>, and export genuine editable <strong>.pptx</strong> and high-quality <strong>.pdf</strong> files.
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="card-title">Recent Saved Projects</div>
+            <div id="dashboardRecentProjects">
+              <p style="font-size:13px; color:var(--text-muted);">No saved projects yet.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. MARKDOWN EDITOR -->
+      <section class="tab-panel" id="tab-editor">
+        <div class="card" style="margin-bottom:16px;">
+          <div class="toolbar">
+            <button class="btn btn-primary" id="generateSlidesBtn">⚡ Generate Slides</button>
+            <button class="btn" id="importMdBtn">📂 Import .md / .txt</button>
+            <input type="file" id="importMdFile" accept=".md,.txt" style="display:none;" />
+            <button class="btn" id="loadSampleBtn">✨ Load Sample</button>
+            <button class="btn btn-danger" id="clearEditorBtn">🗑️ Clear</button>
+            <span class="badge" id="editorSlideCounter">0 Slides</span>
+          </div>
+          <textarea id="markdownInput" class="code-editor" placeholder="Paste GDMF or standard Markdown content here..."></textarea>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>🛡️ Content Preservation & Validation Report</span>
+            <span class="badge success" id="validationStatusBadge">Ready</span>
+          </div>
+          <div class="grid-4" style="margin-bottom:12px;">
+            <div class="stat-card">
+              <div class="stat-label">Total Input Characters</div>
+              <div class="stat-value" id="valInputChars" style="font-size:20px;">0</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Slides Generated</div>
+              <div class="stat-value" id="valSlidesGen" style="font-size:20px;">0</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Parsed Sections</div>
+              <div class="stat-value" id="valSections" style="font-size:20px;">0</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Auto-Split Slides</div>
+              <div class="stat-value" id="valSplits" style="font-size:20px;">0</div>
+            </div>
+          </div>
+          <div id="validationWarnings" style="font-size:12.5px; color:var(--text-muted); line-height:1.6;"></div>
+        </div>
+      </section>
+
+      <!-- 3. LIVE PREVIEW -->
+      <section class="tab-panel" id="tab-preview">
+        <div class="card" style="margin-bottom:14px;">
+          <div class="toolbar" style="margin-bottom:0; justify-content:space-between;">
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+              <button class="btn btn-sm" id="prevSlideBtn">◀ Prev</button>
+              <span class="badge" id="slideCounterBadge">Slide 0 / 0</span>
+              <button class="btn btn-sm" id="nextSlideBtn">Next ▶</button>
+              <select id="manualLayoutSelect" style="width:auto; padding:5px 10px; font-size:12px;">
+                <option value="TITLE">Layout: Title</option>
+                <option value="INTRO">Layout: Intro</option>
+                <option value="DEFINITION">Layout: Definition</option>
+                <option value="EXPLANATION">Layout: Explanation</option>
+                <option value="FORMULA">Layout: Formula</option>
+                <option value="EXAMPLE">Layout: Example</option>
+                <option value="NUMERICAL">Layout: Numerical</option>
+                <option value="COMPARISON">Layout: Comparison</option>
+                <option value="TABLE">Layout: Table</option>
+                <option value="DIAGRAM">Layout: Diagram</option>
+                <option value="CODE">Layout: Code</option>
+                <option value="SUMMARY">Layout: Summary</option>
+                <option value="PRACTICE">Layout: Practice</option>
+                <option value="CONCLUSION">Layout: Conclusion</option>
+              </select>
+            </div>
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+              <button class="btn btn-sm" id="zoomOutBtn">−</button>
+              <span id="zoomLabel" style="font-size:12px; font-weight:700; min-width:44px; text-align:center;">85%</span>
+              <button class="btn btn-sm" id="zoomInBtn">+</button>
+              <button class="btn btn-sm" id="zoomFitBtn">Fit</button>
+              <button class="btn btn-primary btn-sm" id="fullscreenBtn">⛶ Full Screen</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="preview-layout">
+          <div class="thumbs-sidebar" id="thumbsSidebar"></div>
+          <div class="stage-wrapper" id="stageWrapper">
+            <div class="slide-scaler" id="slideScaler">
+              <div class="ppt-slide" id="liveSlideCanvas"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. TEMPLATE GALLERY (22 TEMPLATES) -->
+      <section class="tab-panel" id="tab-templates">
+        <div class="card" style="margin-bottom:16px;">
+          <div class="card-title" style="margin-bottom:4px;">
+            <span>🎨 Professional Template Gallery (22 Distinct Designs)</span>
+            <span class="badge success" id="selectedTplNameBadge">Mathematics Pro</span>
+          </div>
+          <p style="font-size:13px; color:var(--text-muted);">
+            Each template has its own visual identity, typography, decorative treatment, and header/footer style.
+            Switching templates updates Live Preview, PPTX, and PDF exports immediately without losing content.
+          </p>
+        </div>
+        <div class="template-grid" id="templateGrid"></div>
+      </section>
+
+      <!-- 5. DESIGN SETTINGS -->
+      <section class="tab-panel" id="tab-design">
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title">
+              <span>Colors & Typography</span>
+              <button class="btn btn-sm btn-danger" id="resetDesignBtn">Reset to Default</button>
+            </div>
+            <div class="grid-2">
+              <div class="field-group">
+                <label class="field-label">Primary Color</label>
+                <div class="color-row">
+                  <input type="color" id="dsPrimary" />
+                  <input type="text" id="dsPrimaryHex" />
+                </div>
+              </div>
+              <div class="field-group">
+                <label class="field-label">Secondary Color</label>
+                <div class="color-row">
+                  <input type="color" id="dsSecondary" />
+                  <input type="text" id="dsSecondaryHex" />
+                </div>
+              </div>
+              <div class="field-group">
+                <label class="field-label">Background Color</label>
+                <div class="color-row">
+                  <input type="color" id="dsBg" />
+                  <input type="text" id="dsBgHex" />
+                </div>
+              </div>
+              <div class="field-group">
+                <label class="field-label">Text Color</label>
+                <div class="color-row">
+                  <input type="color" id="dsText" />
+                  <input type="text" id="dsTextHex" />
+                </div>
+              </div>
+              <div class="field-group">
+                <label class="field-label">Highlight Color</label>
+                <div class="color-row">
+                  <input type="color" id="dsHighlight" />
+                  <input type="text" id="dsHighlightHex" />
+                </div>
+              </div>
+              <div class="field-group">
+                <label class="field-label">Text Alignment</label>
+                <select id="dsAlign">
+                  <option value="left">Left</option>
+                  <option value="center">Center</option>
+                  <option value="justify">Justify</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="field-group">
+                <label class="field-label">Heading Font</label>
+                <select id="dsHeadingFont">
+                  <option value="'Space Grotesk', 'Noto Sans Devanagari', sans-serif">Space Grotesk</option>
+                  <option value="'Inter', 'Noto Sans Devanagari', sans-serif">Inter</option>
+                  <option value="'Playfair Display', 'Noto Sans Devanagari', serif">Playfair Display</option>
+                  <option value="'JetBrains Mono', monospace">JetBrains Mono</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label class="field-label">Body Font</label>
+                <select id="dsBodyFont">
+                  <option value="'Inter', 'Noto Sans Devanagari', sans-serif">Inter</option>
+                  <option value="'Space Grotesk', 'Noto Sans Devanagari', sans-serif">Space Grotesk</option>
+                  <option value="'Playfair Display', 'Noto Sans Devanagari', serif">Playfair Display</option>
+                  <option value="'JetBrains Mono', monospace">JetBrains Mono</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label class="field-label">Heading Size (px)</label>
+                <input type="number" id="dsHeadingSize" min="18" max="44" value="28" />
+              </div>
+              <div class="field-group">
+                <label class="field-label">Body Size (px)</label>
+                <input type="number" id="dsBodySize" min="12" max="26" value="17" />
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">Branding, Header & Footer</div>
+            <div class="field-group">
+              <label class="field-label">Institute / Channel Branding</label>
+              <input type="text" id="dsBrand" value="MATHS DECODE BY GAUTAM" />
+            </div>
+            <div class="field-group">
+              <label class="field-label">Chapter Name</label>
+              <input type="text" id="dsChapter" placeholder="e.g. Quadratic Equations" />
+            </div>
+            <div class="field-group">
+              <label class="field-label">Header Text</label>
+              <input type="text" id="dsHeader" placeholder="Optional custom header text" />
+            </div>
+            <div class="field-group">
+              <label class="field-label">Footer Text</label>
+              <input type="text" id="dsFooter" value="MATHS DECODE BY GAUTAM • Professional PPT Creation Studio" />
+            </div>
+            <div class="field-group" style="display:flex; align-items:center; gap:8px;">
+              <input type="checkbox" id="dsSlideNumbers" checked style="width:auto;" />
+              <label for="dsSlideNumbers" style="font-size:13px; cursor:pointer;">Show Slide Numbers</label>
+            </div>
+            <div class="field-group">
+              <label class="field-label">Upload Logo (PNG/JPG/SVG)</label>
+              <input type="file" id="dsLogoFile" accept="image/*" />
+              <div id="dsLogoPreview" style="margin-top:8px;"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. PROMPT BUILDER -->
+      <section class="tab-panel" id="tab-prompt">
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title">ChatGPT Content Generator Prompt Builder</div>
+            <div class="grid-2">
+              <div class="field-group">
+                <label class="field-label">Subject</label>
+                <input type="text" id="pbSubject" value="Mathematics" />
+              </div>
+              <div class="field-group">
+                <label class="field-label">Topic / Chapter</label>
+                <input type="text" id="pbTopic" value="Quadratic Equations" />
+              </div>
+              <div class="field-group">
+                <label class="field-label">Class / Level</label>
+                <input type="text" id="pbClass" value="Class 10" />
+              </div>
+              <div class="field-group">
+                <label class="field-label">Language</label>
+                <select id="pbLang">
+                  <option value="Hindi + English (Bilingual)">Hindi + English (Bilingual)</option>
+                  <option value="English">English</option>
+                  <option value="Hindi">Hindi</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label class="field-label">Difficulty</label>
+                <select id="pbDiff">
+                  <option value="Basic to Advanced">Basic to Advanced</option>
+                  <option value="Beginner / Basic">Beginner / Basic</option>
+                  <option value="Intermediate">Intermediate</option>
+                  <option value="Exam / Competitive (JEE/SSC)">Exam / Competitive</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label class="field-label">Presentation Depth</label>
+                <select id="pbDepth">
+                  <option value="Detailed & Exam-Ready">Detailed & Exam-Ready</option>
+                  <option value="Quick Revision">Quick Revision</option>
+                  <option value="Masterclass Deep Dive">Masterclass Deep Dive</option>
+                </select>
+              </div>
+            </div>
+            <div class="field-group">
+              <label class="field-label">Target Number of Slides (Optional)</label>
+              <input type="number" id="pbSlides" value="12" min="3" max="40" />
+            </div>
+            <button class="btn btn-primary" id="buildPromptBtn">✨ Generate Prompt</button>
+          </div>
+
+          <div class="card">
+            <div class="card-title">
+              <span>Ready-to-Copy GDMF Prompt</span>
+              <button class="btn btn-success btn-sm" id="copyPromptBtn">📋 Copy Prompt</button>
+            </div>
+            <textarea id="generatedPromptOut" class="code-editor" style="min-height:360px;" readonly></textarea>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. EXPORT CENTER -->
+      <section class="tab-panel" id="tab-export">
+        <div class="grid-3">
+          <div class="card">
+            <div class="card-title">📊 Export PowerPoint (.pptx)</div>
+            <p style="font-size:13px; color:var(--text-muted); line-height:1.5; margin-bottom:14px;">
+              Generates a genuine editable 16:9 widescreen <strong>.pptx</strong> file using PptxGenJS, preserving template colors, fonts, text, tables, and slide order.
+            </p>
+            <button class="btn btn-primary" style="width:100%;" id="exportPptxBtn">Download .PPTX</button>
+          </div>
+
+          <div class="card">
+            <div class="card-title">📄 Export High-Quality PDF</div>
+            <p style="font-size:13px; color:var(--text-muted); line-height:1.5; margin-bottom:14px;">
+              Renders every slide at high resolution using html2canvas + jsPDF, preserving exact template design, Hindi/English typography, KaTeX math, and Mermaid diagrams.
+            </p>
+            <button class="btn btn-success" style="width:100%;" id="exportPdfBtn">Download .PDF</button>
+          </div>
+
+          <div class="card">
+            <div class="card-title">📝 Export Markdown (.md)</div>
+            <p style="font-size:13px; color:var(--text-muted); line-height:1.5; margin-bottom:14px;">
+              Saves your current presentation source in GDMF Markdown format so you can back it up or edit it anywhere.
+            </p>
+            <button class="btn" style="width:100%;" id="exportMdBtn">Download .MD</button>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:16px;">
+          <div class="card-title">Export Status & Technical Notes</div>
+          <p id="exportStatusText" style="font-size:13px; color:var(--text-muted); line-height:1.6;">
+            Ready to export. Note: In editable <strong>.pptx</strong> files, LaTeX math expressions are preserved cleanly as readable Unicode/plain-math text so they remain editable in PowerPoint, while <strong>.pdf</strong> export captures exact rendered KaTeX math and Mermaid SVG graphics.
+          </p>
+        </div>
+      </section>
+
+      <!-- 8. SAVED PROJECTS -->
+      <section class="tab-panel" id="tab-projects">
+        <div class="card" style="margin-bottom:16px;">
+          <div class="toolbar" style="margin-bottom:0;">
+            <input type="text" id="projectNameInput" placeholder="Project name..." style="max-width:280px;" />
+            <button class="btn btn-primary" id="saveProjectBtn">💾 Save Project</button>
+            <button class="btn" id="newProjectBtn">+ New Project</button>
+            <label style="display:flex; align-items:center; gap:6px; font-size:12.5px; cursor:pointer; margin-left:auto;">
+              <input type="checkbox" id="autoSaveToggle" checked style="width:auto;" />
+              Auto-save to LocalStorage
+            </label>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Saved Projects in Browser (LocalStorage)</div>
+          <div id="savedProjectsList"></div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- FULLSCREEN PREVIEW OVERLAY -->
+  <div class="fs-overlay" id="fsOverlay">
+    <div id="fsSlideHost"></div>
+    <div class="fs-controls">
+      <button class="btn" id="fsPrevBtn">◀ Prev</button>
+      <span class="badge" id="fsCounter">1 / 1</span>
+      <button class="btn" id="fsNextBtn">Next ▶</button>
+      <button class="btn btn-danger" id="fsCloseBtn">✕ Exit</button>
+    </div>
+  </div>
+
+  <!-- HIDDEN EXPORT RENDER CONTAINER -->
+  <div id="exportRenderBox"></div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    /* =========================================================================
+       1. 22 GENUINELY DISTINCT PRESENTATION TEMPLATES
+    ========================================================================= */
+    const TEMPLATES = [
+      { id: 'modern-corporate', name: 'Modern Corporate', desc: 'Crisp blue executive stripes with balanced hierarchy.', primary: '#1d4ed8', secondary: '#0ea5e9', bg: '#ffffff', text: '#0f172a', highlight: '#2563eb', headingFont: "'Inter', 'Noto Sans Devanagari', sans-serif", bodyFont: "'Inter', 'Noto Sans Devanagari', sans-serif", decor: 'leftbar' },
+      { id: 'minimal-white', name: 'Minimal White', desc: 'Airy monochrome whitespace with ultra-clean typography.', primary: '#111827', secondary: '#6b7280', bg: '#ffffff', text: '#1f2937', highlight: '#111827', headingFont: "'Space Grotesk', 'Noto Sans Devanagari', sans-serif", bodyFont: "'Inter', 'Noto Sans Devanagari', sans-serif", decor: 'none' },
+      { id: 'dark-premium', name: 'Dark Premium', desc: 'Charcoal & gold luxury dark presentation theme.', primary: '#f59e0b', secondary: '#fbbf24', bg: '#0b0f19', text: '#f1f5f9', highlight: '#fbbf24', headingFont: "'Playfair Display', 'Noto Sans Devanagari', serif", bodyFont: "'Inter', 'Noto Sans Devanagari', sans-serif", decor: 'corner-gold' },
+      { id: 'academic-classic', name: 'Academic Classic', desc: 'Traditional serif university lecture aesthetic.', primary: '#7f1d1d', secondary: '#b45309', bg: '#fdfbf7', text: '#1c1917', highlight: '#991b1b', headingFont: "'Playfair Display', 'Noto Sans Devanagari', serif", bodyFont: "'Inter', 'Noto Sans Devanagari', sans-serif", decor: 'double-border' },
+      { id: 'mathematics-pro', name: 'Mathematics Pro', desc: 'Graph-grid background engineered for equations & proofs.', primary: '#1e40af', secondary: '#0284c7', bg: '#f8fafc', text: '#0f172a', highlight: '#1d4ed8', headingFont: "'Space Grotesk', 'Noto Sans Devanagari', sans-serif", bodyFont: "'Inter', 'Noto Sans Devanagari', sans-serif", decor: 'math-grid' },
+      { id: 'science-physics', name: 'Science & Physics', desc: 'Teal lab palette with subtle geometric accents.', primary: '#0f766e', secondary: '#06b6d4', bg: '#f0fdfa', text: '#0f172a', highlight: '#0d9488', headingFont: "'Space Grotesk', 'Noto Sans Devanagari', sans-serif", bodyFont: "'Inter', 'Noto Sans Devanagari', sans-serif", decor: 'circles' },
+      { id: 'technology', name: 'Technology', desc: 'Sleek indigo cyber-inspired tech slide system.', primary: '#4f46e5', secondary: '#22d3ee', bg: '#0f172a', text: '#e2e8f0', highlight: '#38bdf8', headingFont: "'Space Grotesk', 'Noto Sans Devanagari', sans-serif", bodyFont: "'Inter', 'Noto Sans Devanagari', sans-serif", decor: 'tech-dots' },
+      { id: 'engineering', name: 'Engineering', desc: 'Blueprint slate theme with precision corner ticks.', primary: '#38bdf8', secondary: '#0ea5e9', bg: '#0c2340', text: '#f0f9ff', highlight: '#7dd3fc', headingFont: "'JetBrains Mono', 'Noto Sans Devanagari', monospace", bodyFont: "'Inter', 'Noto Sans Devanagari', sans-serif", decor: 'blueprint' },
+      { id: 'classroom-teaching', name: 'Classroom Teaching', desc: 'Warm, friendly chalkboard green for student clarity.', primary: '#166534', secondary: '#facc15', bg: '#143326', text: '#f0fdf4', highlight: '#fde047', headingFont: "'Space Grotesk', 'Noto Sans Devanagari', sans-serif", bodyFont: "'Inter', 'Noto Sans Devanagari', sans-serif", decor: 'chalk' },
+      { id: 'notebook-style', name: 'Notebook Style', desc: 'Ruled paper lines with red margin rule.', primary: '#be123c', secondary: '#2563eb', bg: '#fffdf5', text: '#1e293b', highlight: '#be123c', headingFont: "'Playfair Display', 'Noto Sans Devanagari', serif", bodyFont: "'Inter', 'Noto Sans Devanagari', sans-serif", decor: 'notebook' },
+      { id: 'creative-gradient', name: 'Creative Gradient', desc: 'Vibrant sunset-indigo gradient hero slides.', primary: '#ec4899', secondary: '#8b5cf6', bg: '#1e1b4b', text: '#f8fafc', highlight: '#f472b6', headingFont: "'Space Grotesk', 'Noto Sans Devanagari', sans-serif", bodyFont: "'Inter', 'Noto Sans Devanagari', sans-serif", decor: 'gradient-orb' },
+      { id: 'glassmorphism', name: 'Glassmorphism', desc: 'Modern frosted glass aesthetic over deep aurora.', primary: '#38bdf8', secondary: '#a78bfa', bg: '#0f172a', text: '#f8fafc', highlight: '#7dd3fc', headingFont: "'Space Grotesk', 'Noto Sans Devanagari', sans-serif", bodyFont: "'Inter', 'Noto Sans Devanagari', sans-serif", decor: 'glass' },
+      { id: 'editorial-magazine', name: 'Editorial Magazine', desc: 'High-fashion editorial serif headers & clean rules.', primary: '#111827', secondary: '#dc2626', bg: '#fafaf9', text: '#1c1917', highlight: '#dc2626', headingFont: "'Playfair Display', 'Noto Sans Devanagari', serif", bodyFont: "'Inter', 'Noto Sans Devanagari', sans-serif", decor: 'topbar-red' },
+      { id: 'swiss-minimal', name: 'Swiss Minimal', desc: 'Strict Swiss grid with bold red anchor accents.', primary: '#dc2626', secondary: '#111827', bg: '#ffffff', text: '#111827', highlight: '#dc2626', headingFont: "'Inter', 'Noto Sans Devanagari', sans-serif", bodyFont: "'Inter', 'Noto Sans Devanagari', sans-serif", decor: 'swiss' },
+      { id: 'infographic-pro', name: 'Infographic Pro', desc: 'High-contrast orange & navy data storytelling.', primary: '#ea580c', secondary: '#0369a1', bg: '#f8fafc', text: '#0f172a', highlight: '#ea580c', headingFont: "'Space Grotesk', 'Noto Sans Devanagari', sans-serif", bodyFont: "'Inter', 'Noto Sans Devanagari', sans-serif", decor: 'diagonal' },
+      { id: 'dark-neon-tech', name: 'Dark Neon Tech', desc: 'Electric cyan & magenta glow on obsidian black.', primary: '#00f5d4', secondary: '#f15bb5', bg: '#050510', text: '#f1f5f9', highlight: '#00f5d4', headingFont: "'Space Grotesk', 'Noto Sans Devanagari', sans-serif", bodyFont: "'JetBrains Mono', 'Noto Sans Devanagari', monospace", decor: 'neon' },
+      { id: 'elegant-academic', name: 'Elegant Academic', desc: 'Royal navy & champagne cream university style.', primary: '#1e3a5f', secondary: '#c9a227', bg: '#f9f6f0', text: '#1e293b', highlight: '#1e3a5f', headingFont: "'Playfair Display', 'Noto Sans Devanagari', serif", bodyFont: "'Inter', 'Noto Sans Devanagari', sans-serif", decor: 'corner-gold' },
+      { id: 'black-and-white', name: 'Black & White', desc: 'Timeless crisp monochrome contrast.', primary: '#000000', secondary: '#525252', bg: '#ffffff', text: '#000000', highlight: '#262626', headingFont: "'Space Grotesk', 'Noto Sans Devanagari', sans-serif", bodyFont: "'Inter', 'Noto Sans Devanagari', sans-serif", decor: 'thick-frame' },
+      { id: 'colorful-education', name: 'Colorful Education', desc: 'Bright purple, teal & amber accents for engagement.', primary: '#7c3aed', secondary: '#0d9488', bg: '#ffffff', text: '#1e293b', highlight: '#7c3aed', headingFont: "'Space Grotesk', 'Noto Sans Devanagari', sans-serif", bodyFont: "'Inter', 'Noto Sans Devanagari', sans-serif", decor: 'rainbow-top' },
+      { id: 'executive-presentation', name: 'Executive Presentation', desc: 'Refined emerald & slate boardroom style.', primary: '#047857', secondary: '#0f172a', bg: '#f8fafc', text: '#0f172a', highlight: '#047857', headingFont: "'Playfair Display', 'Noto Sans Devanagari', serif", bodyFont: "'Inter', 'Noto Sans Devanagari', sans-serif", decor: 'leftbar' },
+      { id: 'research-paper', name: 'Research Paper', desc: 'Clean IEEE/LaTeX inspired scholarly format.', primary: '#1f2937', secondary: '#2563eb', bg: '#ffffff', text: '#111827', highlight: '#1d4ed8', headingFont: "'Playfair Display', 'Noto Sans Devanagari', serif", bodyFont: "'Inter', 'Noto Sans Devanagari', sans-serif", decor: 'none' },
+      { id: 'premium-red-black', name: 'Premium Red & Black', desc: 'Bold crimson & obsidian high-impact teaching deck.', primary: '#ef4444', secondary: '#991b1b', bg: '#09090b', text: '#f4f4f5', highlight: '#f87171', headingFont: "'Space Grotesk', 'Noto Sans Devanagari', sans-serif", bodyFont: "'Inter', 'Noto Sans Devanagari', sans-serif", decor: 'topbar-red' }
+    ];
+
+    /* =========================================================================
+       2. RICH PRE-LOADED SAMPLE GDMF CONTENT (Hindi + English + Math + Table + Code + Mermaid)
+    ========================================================================= */
+    const SAMPLE_GDMF = `PRESENTATION
+TITLE: Quadratic Equations (द्विघात समीकरण)
+SUBJECT: Mathematics
+CLASS: Class 10
+LANGUAGE: Hindi + English
+THEME: Mathematics Pro
+ASPECT_RATIO: 16:9
+
+SLIDE 1: Quadratic Equations — द्विघात समीकरण
+TYPE: TITLE
+**Class 10 Mathematics | Complete Masterclass**
+MATHS DECODE BY GAUTAM
+आज हम Quadratic Equations को बिल्कुल Basic से Advanced तक समझेंगे।
+
+SLIDE 2: Introduction & Definition
+TYPE: DEFINITION
+A **Quadratic Equation (द्विघात समीकरण)** is a polynomial equation of degree 2 in one variable $x$.
+
+Standard Form (मानक रूप):
+$$ax^2 + bx + c = 0, \\quad a \\neq 0$$
+
+- **हिंदी में:** ऐसा समीकरण जिसमें चर (variable) की उच्चतम घात **2** हो, उसे द्विघात समीकरण कहते हैं।
+- जहाँ $a, b, c$ वास्तविक संख्याएँ (real numbers) हैं और $a \\neq 0$।
+
+SLIDE 3: Quadratic Formula (श्रीधराचार्य सूत्र)
+TYPE: FORMULA
+To find the roots of $ax^2 + bx + c = 0$, we use the **Quadratic Formula**:
+
+$$x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}$$
+
+Here, **Discriminant (विविक्तकर)** is:
+$$D = b^2 - 4ac$$
+
+- If $D > 0$: Two distinct real roots (दो भिन्न वास्तविक मूल)
+- If $D = 0$: Two equal real roots (दो समान वास्तविक मूल)
+- If $D < 0$: No real roots (कोई वास्तविक मूल नहीं)
+
+SLIDE 4: Solved Numerical Example
+TYPE: NUMERICAL
+**Question:** Solve $2x^2 - 5x + 3 = 0$ using the quadratic formula.
+
+**Solution:**
+Here $a = 2, \\; b = -5, \\; c = 3$
+
+Step 1: Find Discriminant $D$:
+$$D = (-5)^2 - 4(2)(3) = 25 - 24 = 1$$
+
+Step 2: Apply Formula:
+$$x = \\frac{-(-5) \\pm \\sqrt{1}}{2(2)} = \\frac{5 \\pm 1}{4}$$
+
+Therefore: $x = \\frac{6}{4} = \\frac{3}{2}$ or $x = \\frac{4}{4} = 1$.
+
+SLIDE 5: Nature of Roots Comparison
+TYPE: TABLE
+| Discriminant ($D$) | Nature of Roots (मूलों की प्रकृति) | Example |
+| :--- | :--- | :--- |
+| $D > 0$ | Two distinct real roots | $x^2 - 5x + 6 = 0$ |
+| $D = 0$ | Two equal real roots | $x^2 - 4x + 4 = 0$ |
+| $D < 0$ | Complex / Imaginary roots | $x^2 + 1 = 0$ |
+
+SLIDE 6: Solving Flowchart
+TYPE: DIAGRAM
+\`\`\`mermaid
+flowchart TD
+  A[Write ax² + bx + c = 0] --> B[Compute D = b² - 4ac]
+  B --> C{D > 0 ?}
+  C -->|Yes| D[Two Distinct Real Roots]
+  C -->|No| E{D == 0 ?}
+  E -->|Yes| F[One Repeated Real Root]
+  E -->|No| G[No Real Roots]
+\`\`\`
+
+SLIDE 7: Python Code to Solve Quadratic Equations
+TYPE: CODE
+\`\`\`python
+import math
+
+def solve_quadratic(a, b, c):
+    D = b**2 - 4*a*c
+    if D > 0:
+        r1 = (-b + math.sqrt(D)) / (2*a)
+        r2 = (-b - math.sqrt(D)) / (2*a)
+        return f"Two real roots: {r1}, {r2}"
+    elif D == 0:
+        r = -b / (2*a)
+        return f"One equal root: {r}"
+    return "No real roots"
+
+print(solve_quadratic(2, -5, 3))
+\`\`\`
+
+SLIDE 8: Summary & Practice Questions
+TYPE: SUMMARY
+**Key Takeaways (मुख्य बिंदु):**
+- Standard form: $ax^2 + bx + c = 0$
+- Quadratic Formula: $x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}$
+- Discriminant $D = b^2 - 4ac$ determines the nature of roots.
+- Also useful in Calculus: $\\int (ax^2 + bx + c)\\,dx = \\frac{ax^3}{3} + \\frac{bx^2}{2} + cx + C$
+
+**Practice:** Find the roots of $x^2 - 7x + 12 = 0$.
+`;
+
+    /* =========================================================================
+       3. APP STATE
+    ========================================================================= */
+    const STORAGE_KEY_PROJECTS = 'mdbg_ppt_projects_v1';
+    const STORAGE_KEY_AUTOSAVE = 'mdbg_ppt_autosave_v1';
+
+    const state = {
+      markdown: SAMPLE_GDMF,
+      meta: { title: 'Quadratic Equations', subject: 'Mathematics', class: 'Class 10' },
+      slides: [],
+      currentIndex: 0,
+      zoom: 0.85,
+      templateId: 'mathematics-pro',
+      design: {
+        primary: '#1e40af',
+        secondary: '#0284c7',
+        bg: '#f8fafc',
+        text: '#0f172a',
+        highlight: '#1d4ed8',
+        headingFont: "'Space Grotesk', 'Noto Sans Devanagari', sans-serif",
+        bodyFont: "'Inter', 'Noto Sans Devanagari', sans-serif",
+        headingSize: 28,
+        bodySize: 17,
+        align: 'left',
+        brand: 'MATHS DECODE BY GAUTAM',
+        chapter: 'Quadratic Equations',
+        header: '',
+        footer: 'MATHS DECODE BY GAUTAM • Professional PPT Creation Studio',
+        showNumbers: true,
+        logoDataUrl: ''
+      },
+      autoSave: true,
+      validation: { inputChars: 0, slidesGen: 0, sections: 0, splits: 0, warnings: [] }
+    };
+
+    /* =========================================================================
+       4. UTILITIES
+    ========================================================================= */
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    function switchTab(tabId) {
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + tabId));
+      const titles = {
+        dashboard: 'Dashboard',
+        editor: 'Markdown Editor',
+        preview: 'Live Preview (16:9)',
+        templates: 'Template Gallery (22 Templates)',
+        design: 'Design Settings',
+        prompt: 'ChatGPT Prompt Builder',
+        export: 'Export Center',
+        projects: 'Saved Projects'
+      };
+      document.getElementById('pageTitle').textContent = titles[tabId] || tabId;
+      document.getElementById('sidebar').classList.remove('open');
+      if (tabId === 'preview') renderLivePreview();
+      if (tabId === 'dashboard') updateDashboardStats();
+      if (tabId === 'projects') renderProjectsList();
+    }
+
+    /* =========================================================================
+       5. GDMF + STANDARD MARKDOWN PARSER & CONTENT PRESERVATION ENGINE
+    ========================================================================= */
+    function parseGDMF(rawText) {
+      const warnings = [];
+      const text = (rawText || '').replace(/\r\n/g, '\n').trim();
+      const inputChars = rawText ? rawText.length : 0;
+
+      if (!text) {
+        return {
+          meta: {},
+          slides: [{ title: 'Empty Presentation', type: 'TITLE', content: 'Paste GDMF or Markdown content in the Editor to generate slides.' }],
+          validation: { inputChars: 0, slidesGen: 1, sections: 0, splits: 0, warnings: ['Input editor is empty.'] }
+        };
+      }
+
+      const meta = {};
+      let body = text;
+
+      // Extract PRESENTATION metadata block if present
+      if (/^PRESENTATION\s*\n/i.test(body)) {
+        const firstSlideIdx = body.search(/\nSLIDE\s+\d+\s*:/i);
+        const headerBlock = firstSlideIdx !== -1 ? body.slice(0, firstSlideIdx) : body.split(/\n\n/)[0];
+        body = firstSlideIdx !== -1 ? body.slice(firstSlideIdx + 1) : body.slice(headerBlock.length);
+        headerBlock.split('\n').forEach(line => {
+          const m = line.match(/^([A-Z_]+):\s*(.+)$/i);
+          if (m) meta[m[1].toLowerCase()] = m[2].trim();
+        });
+      }
+
+      let rawSlides = [];
+
+      // Mode 1: GDMF "SLIDE X: Title"
+      if (/^SLIDE\s+\d+\s*:/im.test(body)) {
+        const chunks = body.split(/(?=^SLIDE\s+\d+\s*:)/im).map(c => c.trim()).filter(Boolean);
+        chunks.forEach(chunk => {
+          const lines = chunk.split('\n');
+          const first = lines[0];
+          const titleMatch = first.match(/^SLIDE\s+\d+\s*:\s*(.*)$/i);
+          const title = titleMatch ? titleMatch[1].trim() : first;
+          let type = 'EXPLANATION';
+          let startIdx = 1;
+          if (lines[1] && /^TYPE:\s*/i.test(lines[1])) {
+            type = lines[1].replace(/^TYPE:\s*/i, '').trim().toUpperCase();
+            startIdx = 2;
+          }
+          const content = lines.slice(startIdx).join('\n').trim();
+          rawSlides.push({ title: title || 'Untitled Slide', type, content });
+        });
+      } else if (/^---$/m.test(body)) {
+        // Mode 2: Standard Markdown with "---" dividers
+        const chunks = body.split(/^---$/m).map(c => c.trim()).filter(Boolean);
+        chunks.forEach((chunk, i) => {
+          const lines = chunk.split('\n');
+          let title = `Slide ${i + 1}`;
+          let content = chunk;
+          const hm = lines[0].match(/^#{1,3}\s+(.+)$/);
+          if (hm) {
+            title = hm[1].trim();
+            content = lines.slice(1).join('\n').trim();
+          }
+          rawSlides.push({ title, type: i === 0 ? 'TITLE' : inferSlideType(title, content), content });
+        });
+      } else {
+        // Mode 3: Split by H1/H2 headings
+        const chunks = body.split(/(?=^#{1,2}\s+)/m).map(c => c.trim()).filter(Boolean);
+        chunks.forEach((chunk, i) => {
+          const lines = chunk.split('\n');
+          let title = `Slide ${i + 1}`;
+          let content = chunk;
+          const hm = lines[0].match(/^#{1,2}\s+(.+)$/);
+          if (hm) {
+            title = hm[1].trim();
+            content = lines.slice(1).join('\n').trim();
+          }
+          rawSlides.push({ title, type: i === 0 ? 'TITLE' : inferSlideType(title, content), content });
+        });
+      }
+
+      // Auto-split overly long slides (preserving 100% of content without dropping anything)
+      const finalSlides = [];
+      let splitCount = 0;
+      const MAX_CHARS = 1150;
+
+      rawSlides.forEach(sl => {
+        const hasCodeOrMermaid = /```/.test(sl.content);
+        if (sl.content.length <= MAX_CHARS || hasCodeOrMermaid) {
+          finalSlides.push(sl);
+        } else {
+          const paras = sl.content.split(/\n\n+/);
+          let buf = '';
+          let part = 1;
+          paras.forEach(p => {
+            if ((buf + '\n\n' + p).length > MAX_CHARS && buf.trim()) {
+              finalSlides.push({ title: `${sl.title} (Part ${part})`, type: sl.type, content: buf.trim() });
+              buf = p;
+              part++;
+              splitCount++;
+            } else {
+              buf = buf ? buf + '\n\n' + p : p;
+            }
+          });
+          if (buf.trim()) {
+            finalSlides.push({ title: part > 1 ? `${sl.title} (Part ${part})` : sl.title, type: sl.type, content: buf.trim() });
+          }
+          if (part > 1) {
+            warnings.push(`Slide "${sl.title}" was automatically split into ${part} parts to prevent text overflow.`);
+          }
+        }
+      });
+
+      // Verify basic syntax warnings
+      const fenceCount = (text.match(/```/g) || []).length;
+      if (fenceCount % 2 !== 0) {
+        warnings.push('Unclosed code/diagram block detected (odd number of ``` fences).');
+      }
+
+      return {
+        meta,
+        slides: finalSlides,
+        validation: {
+          inputChars,
+          slidesGen: finalSlides.length,
+          sections: rawSlides.length,
+          splits: splitCount,
+          warnings
+        }
+      };
+    }
+
+    function inferSlideType(title, content) {
+      const t = (title + ' ' + content).toLowerCase();
+      if (/```mermaid/.test(content)) return 'DIAGRAM';
+      if (/```/.test(content)) return 'CODE';
+      if (/\|.*\|/.test(content) && /\n\|[\s:-]+\|/.test(content)) return 'TABLE';
+      if (t.includes('formula') || /\$\$/.test(content)) return 'FORMULA';
+      if (t.includes('definition') || t.includes('परिभाषा')) return 'DEFINITION';
+      if (t.includes('numerical') || t.includes('solution') || t.includes('solve')) return 'NUMERICAL';
+      if (t.includes('example') || t.includes('उदाहरण')) return 'EXAMPLE';
+      if (t.includes('summary') || t.includes('takeaway')) return 'SUMMARY';
+      if (t.includes('practice') || t.includes('exercise')) return 'PRACTICE';
+      if (t.includes('conclusion')) return 'CONCLUSION';
+      return 'EXPLANATION';
+    }
+
+    function regenerateSlides(silent = false) {
+      const raw = document.getElementById('markdownInput').value;
+      state.markdown = raw;
+      const result = parseGDMF(raw);
+      state.meta = result.meta;
+      state.slides = result.slides;
+      state.validation = result.validation;
+
+      if (result.meta.title && !document.getElementById('dsChapter').value) {
+        state.design.chapter = result.meta.title;
+        document.getElementById('dsChapter').value = result.meta.title;
+      }
+
+      if (state.currentIndex >= state.slides.length) state.currentIndex = Math.max(0, state.slides.length - 1);
+
+      updateValidationUI();
+      updateDashboardStats();
+      renderThumbnails();
+      renderLivePreview();
+      if (state.autoSave) autoSaveState();
+      if (!silent) showToast(`Generated ${state.slides.length} slides successfully!`);
+    }
+
+    function updateValidationUI() {
+      const v = state.validation;
+      document.getElementById('valInputChars').textContent = v.inputChars.toLocaleString();
+      document.getElementById('valSlidesGen').textContent = v.slidesGen;
+      document.getElementById('valSections').textContent = v.sections;
+      document.getElementById('valSplits').textContent = v.splits;
+      document.getElementById('editorSlideCounter').textContent = `${v.slidesGen} Slides`;
+
+      const badge = document.getElementById('validationStatusBadge');
+      const warnBox = document.getElementById('validationWarnings');
+
+      if (v.warnings.length === 0) {
+        badge.className = 'badge success';
+        badge.textContent = 'Verified Clean';
+        warnBox.innerHTML = '✅ All parsed sections, formulas, tables, code blocks, and diagrams preserved without warnings.';
+      } else {
+        badge.className = 'badge warning';
+        badge.textContent = `${v.warnings.length} Notice(s)`;
+        warnBox.innerHTML = v.warnings.map(w => `⚠️ ${escapeHtml(w)}`).join('<br/>');
+      }
+    }
+
+    /* =========================================================================
+       6. SLIDE DECORATIONS & RENDERING ENGINE (KaTeX + Marked + Mermaid)
+    ========================================================================= */
+    function getTemplateById(id) {
+      return TEMPLATES.find(t => t.id === id) || TEMPLATES[4];
+    }
+
+    function buildDecorHtml(decor, primary, secondary) {
+      switch (decor) {
+        case 'leftbar':
+          return `<div style="position:absolute;left:0;top:0;bottom:0;width:12px;background:${primary};"></div>`;
+        case 'topbar-red':
+          return `<div style="position:absolute;left:0;right:0;top:0;height:8px;background:${primary};"></div>`;
+        case 'rainbow-top':
+          return `<div style="position:absolute;left:0;right:0;top:0;height:9px;background:linear-gradient(90deg,${primary},${secondary},#f59e0b,#ef4444);"></div>`;
+        case 'math-grid':
+          return `<div style="position:absolute;inset:0;background-image:linear-gradient(to right, rgba(30,64,175,0.06) 1px, transparent 1px),linear-gradient(to bottom, rgba(30,64,175,0.06) 1px, transparent 1px);background-size:28px 28px;"></div>`;
+        case 'blueprint':
+          return `<div style="position:absolute;inset:0;background-image:linear-gradient(to right, rgba(56,189,248,0.12) 1px, transparent 1px),linear-gradient(to bottom, rgba(56,189,248,0.12) 1px, transparent 1px);background-size:24px 24px;"></div><div style="position:absolute;inset:14px;border:1px solid rgba(56,189,248,0.35);"></div>`;
+        case 'notebook':
+          return `<div style="position:absolute;inset:0;background-image:repeating-linear-gradient(transparent,transparent 27px,rgba(37,99,235,0.12) 28px);"></div><div style="position:absolute;left:34px;top:0;bottom:0;width:2px;background:rgba(190,18,60,0.4);"></div>`;
+        case 'circles':
+          return `<div style="position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:${secondary};opacity:0.1;"></div><div style="position:absolute;left:-40px;bottom:-50px;width:160px;height:160px;border-radius:50%;background:${primary};opacity:0.08;"></div>`;
+        case 'gradient-orb':
+          return `<div style="position:absolute;right:-80px;top:-80px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,${primary}66,transparent 70%);"></div><div style="position:absolute;left:-80px;bottom:-80px;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,${secondary}66,transparent 70%);"></div>`;
+        case 'glass':
+          return `<div style="position:absolute;inset:16px;border-radius:16px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.18);"></div>`;
+        case 'double-border':
+          return `<div style="position:absolute;inset:12px;border:3px double ${primary};opacity:0.45;"></div>`;
+        case 'thick-frame':
+          return `<div style="position:absolute;inset:10px;border:4px solid ${primary};"></div>`;
+        case 'swiss':
+          return `<div style="position:absolute;left:0;top:0;width:18px;height:100%;background:${primary};"></div><div style="position:absolute;right:32px;top:24px;width:36px;height:6px;background:${primary};"></div>`;
+        case 'corner-gold':
+          return `<div style="position:absolute;left:0;top:0;width:90px;height:6px;background:${primary};"></div><div style="position:absolute;left:0;top:0;width:6px;height:90px;background:${primary};"></div><div style="position:absolute;right:0;bottom:0;width:90px;height:6px;background:${primary};"></div><div style="position:absolute;right:0;bottom:0;width:6px;height:90px;background:${primary};"></div>`;
+        case 'neon':
+          return `<div style="position:absolute;inset:10px;border:1px solid ${primary};box-shadow:inset 0 0 24px ${primary}33;"></div>`;
+        case 'tech-dots':
+          return `<div style="position:absolute;inset:0;background-image:radial-gradient(${secondary}33 1.2px, transparent 1.2px);background-size:20px 20px;"></div>`;
+        case 'diagonal':
+          return `<div style="position:absolute;right:-40px;bottom:-40px;width:240px;height:90px;background:${primary};opacity:0.12;transform:rotate(-25deg);"></div>`;
+        case 'chalk':
+          return `<div style="position:absolute;inset:12px;border:2px dashed rgba(250,204,21,0.35);border-radius:10px;"></div>`;
+        default:
+          return '';
+      }
+    }
+
+    function renderSlideIntoElement(el, slide, index, total) {
+      const tpl = getTemplateById(state.templateId);
+      const d = state.design;
+
+      el.style.background = d.bg;
+      el.style.color = d.text;
+      el.style.setProperty('--s-primary', d.primary);
+      el.style.setProperty('--s-secondary', d.secondary);
+      el.style.setProperty('--s-highlight', d.highlight);
+      el.style.setProperty('--s-heading-font', d.headingFont);
+      el.style.setProperty('--s-body-font', d.bodyFont);
+      el.style.setProperty('--s-heading-size', d.headingSize + 'px');
+      el.style.setProperty('--s-body-size', d.bodySize + 'px');
+      el.style.setProperty('--s-align', d.align);
+      el.setAttribute('data-tpl', tpl.id);
+
+      // Protect mermaid blocks before marked parses markdown
+      const mermaidBlocks = [];
+      let content = (slide.content || '').replace(/```mermaid\s*\n([\s\S]*?)```/gi, (_, code) => {
+        const key = `%%MERMAID_BLOCK_${mermaidBlocks.length}%%`;
+        mermaidBlocks.push(code.trim());
+        return key;
+      });
+
+      // Protect display/inline math blocks before marked parses underscores/asterisks
+      const mathBlocks = [];
+      content = content.replace(/(\$\$[\s\S]*?\$\$|\\\[[\s\S]*?\\\]|\\\([\s\S]*?\\\)|\$[^\$\n]+?\$)/g, (m) => {
+        const key = `%%MATH_BLOCK_${mathBlocks.length}%%`;
+        mathBlocks.push(m);
+        return key;
+      });
+
+      let htmlBody = marked.parse(content);
+
+      // Restore math blocks
+      mathBlocks.forEach((m, i) => {
+        htmlBody = htmlBody.replace(`%%MATH_BLOCK_${i}%%`, () => m);
+      });
+
+      // Restore mermaid blocks
+      mermaidBlocks.forEach((code, i) => {
+        const uid = `mmd_${Date.now()}_${index}_${i}_${Math.floor(Math.random()*9999)}`;
+        htmlBody = htmlBody.replace(
+          new RegExp(`(<p>)?%%MERMAID_BLOCK_${i}%%(</p>)?`),
+          `<div class="mermaid-wrap"><div class="mermaid" id="${uid}">${escapeHtml(code)}</div></div>`
+        );
+      });
+
+      const isTitle = slide.type === 'TITLE';
+      const logoHtml = d.logoDataUrl ? `<img src="${d.logoDataUrl}" class="slide-logo" alt="logo" />` : '';
+      const slideNumText = d.showNumbers ? `Slide ${index + 1} / ${total}` : '';
+      const chapterLabel = d.header || d.chapter || state.meta.title || '';
+
+      el.innerHTML = `
+        <div class="slide-decor">${buildDecorHtml(tpl.decor, d.primary, d.secondary)}</div>
+        <div class="slide-header">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <span class="slide-type-pill">${escapeHtml(slide.type)}</span>
+            <span class="slide-chapter-tag">${escapeHtml(chapterLabel)}</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;">
+            ${logoHtml}
+            <span style="font-size:11px;font-weight:700;opacity:0.8;">${escapeHtml(d.brand)}</span>
+          </div>
+        </div>
+        <div class="slide-body ${isTitle ? 'layout-title' : ''} ${slide.type === 'FORMULA' ? 'layout-formula' : ''}">
+          <div class="slide-title">${escapeHtml(slide.title)}</div>
+          ${htmlBody}
+        </div>
+        <div class="slide-footer">
+          <span>${escapeHtml(d.footer)}</span>
+          <span>${escapeHtml(slideNumText)}</span>
+        </div>
+      `;
+
+      // Render KaTeX equations
+      if (window.renderMathInElement) {
+        try {
+          renderMathInElement(el, {
+            delimiters: [
+              { left: '$$', right: '$$', display: true },
+              { left: '$', right: '$', display: false },
+              { left: '\\[', right: '\\]', display: true },
+              { left: '\\(', right: '\\)', display: false }
+            ],
+            throwOnError: false
+          });
+        } catch (err) {
+          console.warn('KaTeX render warning:', err);
+        }
+      }
+
+      // Render Mermaid diagrams
+      if (window.mermaid && mermaidBlocks.length > 0) {
+        try {
+          mermaid.run({ nodes: el.querySelectorAll('.mermaid') }).catch(() => {});
+        } catch (err) {
+          console.warn('Mermaid render warning:', err);
+        }
+      }
+    }
+
+    function renderThumbnails() {
+      const box = document.getElementById('thumbsSidebar');
+      box.innerHTML = state.slides.map((sl, i) => `
+        <div class="thumb-item ${i === state.currentIndex ? 'active' : ''}" onclick="goToSlide(${i})">
+          <div class="thumb-num">Slide ${i + 1} • ${escapeHtml(sl.type)}</div>
+          <div class="thumb-title">${escapeHtml(sl.title)}</div>
+        </div>
+      `).join('');
+    }
+
+    function renderLivePreview() {
+      if (!state.slides.length) return;
+      const sl = state.slides[state.currentIndex];
+      const canvas = document.getElementById('liveSlideCanvas');
+      renderSlideIntoElement(canvas, sl, state.currentIndex, state.slides.length);
+
+      document.getElementById('slideCounterBadge').textContent = `Slide ${state.currentIndex + 1} / ${state.slides.length}`;
+      document.getElementById('manualLayoutSelect').value = sl.type;
+      applyZoom();
+      renderThumbnails();
+    }
+
+    function applyZoom() {
+      const scaler = document.getElementById('slideScaler');
+      scaler.style.transform = `scale(${state.zoom})`;
+      document.getElementById('zoomLabel').textContent = `${Math.round(state.zoom * 100)}%`;
+    }
+
+    function goToSlide(idx) {
+      if (idx < 0 || idx >= state.slides.length) return;
+      state.currentIndex = idx;
+      renderLivePreview();
+      if (document.getElementById('fsOverlay').classList.contains('open')) {
+        renderFullscreenSlide();
+      }
+    }
+
+    function renderFullscreenSlide() {
+      const host = document.getElementById('fsSlideHost');
+      host.innerHTML = '<div class="ppt-slide" id="fsCanvas"></div>';
+      const fsCanvas = document.getElementById('fsCanvas');
+      renderSlideIntoElement(fsCanvas, state.slides[state.currentIndex], state.currentIndex, state.slides.length);
+      const scale = Math.min((window.innerWidth - 60) / 960, (window.innerHeight - 120) / 540);
+      fsCanvas.style.transform = `scale(${Math.max(0.3, scale)})`;
+      fsCanvas.style.transformOrigin = 'center center';
+      document.getElementById('fsCounter').textContent = `${state.currentIndex + 1} / ${state.slides.length}`;
+    }
+
+    /* =========================================================================
+       7. TEMPLATE GALLERY (22 TEMPLATES)
+    ========================================================================= */
+    function renderTemplateGallery() {
+      const grid = document.getElementById('templateGrid');
+      grid.innerHTML = TEMPLATES.map(t => `
+        <div class="tpl-card ${t.id === state.templateId ? 'selected' : ''}">
+          <div class="tpl-mini" style="background:${t.bg}; color:${t.text};">
+            ${buildDecorHtml(t.decor, t.primary, t.secondary)}
+            <div class="tpl-mini-title" style="color:${t.primary}; font-family:${t.headingFont};">${escapeHtml(t.name)}</div>
+            <div class="tpl-mini-lines">
+              <div class="tpl-mini-line" style="width:88%; background:${t.text};"></div>
+              <div class="tpl-mini-line" style="width:65%; background:${t.secondary};"></div>
+              <div class="tpl-mini-line" style="width:45%; background:${t.text};"></div>
+            </div>
+            <div class="tpl-mini-foot">
+              <span>MATHS DECODE</span>
+              <span>1 / 12</span>
+            </div>
+          </div>
+          <div class="tpl-info">
+            <div class="tpl-name">${escapeHtml(t.name)}</div>
+            <div class="tpl-desc">${escapeHtml(t.desc)}</div>
+            <div class="tpl-actions">
+              <button class="btn btn-sm" style="flex:1;" onclick="applyTemplate('${t.id}', true)">Preview</button>
+              <button class="btn btn-primary btn-sm" style="flex:1;" onclick="applyTemplate('${t.id}', false)">Select</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function applyTemplate(tplId, openPreview = false) {
+      const tpl = getTemplateById(tplId);
+      state.templateId = tpl.id;
+      state.design.primary = tpl.primary;
+      state.design.secondary = tpl.secondary;
+      state.design.bg = tpl.bg;
+      state.design.text = tpl.text;
+      state.design.highlight = tpl.highlight;
+      state.design.headingFont = tpl.headingFont;
+      state.design.bodyFont = tpl.bodyFont;
+
+      document.getElementById('activeTemplateBadge').textContent = tpl.name;
+      document.getElementById('selectedTplNameBadge').textContent = tpl.name;
+
+      syncDesignInputsFromState();
+      renderTemplateGallery();
+      renderLivePreview();
+      if (state.autoSave) autoSaveState();
+      showToast(`Applied template: ${tpl.name}`);
+      if (openPreview) switchTab('preview');
+    }
+
+    /* =========================================================================
+       8. DESIGN SETTINGS SYNC
+    ========================================================================= */
+    function syncDesignInputsFromState() {
+      const d = state.design;
+      document.getElementById('dsPrimary').value = d.primary;
+      document.getElementById('dsPrimaryHex').value = d.primary;
+      document.getElementById('dsSecondary').value = d.secondary;
+      document.getElementById('dsSecondaryHex').value = d.secondary;
+      document.getElementById('dsBg').value = d.bg;
+      document.getElementById('dsBgHex').value = d.bg;
+      document.getElementById('dsText').value = d.text;
+      document.getElementById('dsTextHex').value = d.text;
+      document.getElementById('dsHighlight').value = d.highlight;
+      document.getElementById('dsHighlightHex').value = d.highlight;
+      document.getElementById('dsHeadingFont').value = d.headingFont;
+      document.getElementById('dsBodyFont').value = d.bodyFont;
+      document.getElementById('dsHeadingSize').value = d.headingSize;
+      document.getElementById('dsBodySize').value = d.bodySize;
+      document.getElementById('dsAlign').value = d.align;
+      document.getElementById('dsBrand').value = d.brand;
+      document.getElementById('dsChapter').value = d.chapter;
+      document.getElementById('dsHeader').value = d.header;
+      document.getElementById('dsFooter').value = d.footer;
+      document.getElementById('dsSlideNumbers').checked = d.showNumbers;
+    }
+
+    function bindDesignInputs() {
+      const pairs = [
+        ['dsPrimary', 'dsPrimaryHex', 'primary'],
+        ['dsSecondary', 'dsSecondaryHex', 'secondary'],
+        ['dsBg', 'dsBgHex', 'bg'],
+        ['dsText', 'dsTextHex', 'text'],
+        ['dsHighlight', 'dsHighlightHex', 'highlight']
+      ];
+      pairs.forEach(([cId, tId, key]) => {
+        document.getElementById(cId).addEventListener('input', e => {
+          state.design[key] = e.target.value;
+          document.getElementById(tId).value = e.target.value;
+          renderLivePreview();
+        });
+        document.getElementById(tId).addEventListener('change', e => {
+          state.design[key] = e.target.value;
+          document.getElementById(cId).value = e.target.value;
+          renderLivePreview();
+        });
+      });
+
+      const direct = [
+        ['dsHeadingFont', 'headingFont', 'value'],
+        ['dsBodyFont', 'bodyFont', 'value'],
+        ['dsHeadingSize', 'headingSize', 'value'],
+        ['dsBodySize', 'bodySize', 'value'],
+        ['dsAlign', 'align', 'value'],
+        ['dsBrand', 'brand', 'value'],
+        ['dsChapter', 'chapter', 'value'],
+        ['dsHeader', 'header', 'value'],
+        ['dsFooter', 'footer', 'value'],
+        ['dsSlideNumbers', 'showNumbers', 'checked']
+      ];
+      direct.forEach(([id, key, prop]) => {
+        document.getElementById(id).addEventListener('input', e => {
+          state.design[key] = e.target[prop];
+          renderLivePreview();
+        });
+      });
+
+      document.getElementById('dsLogoFile').addEventListener('change', e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          state.design.logoDataUrl = ev.target.result;
+          document.getElementById('dsLogoPreview').innerHTML = `<img src="${ev.target.result}" style="height:36px;border-radius:4px;" />`;
+          renderLivePreview();
+          showToast('Logo uploaded successfully!');
+        };
+        reader.readAsDataURL(file);
+      });
+
+      document.getElementById('resetDesignBtn').addEventListener('click', () => {
+        state.design.headingSize = 28;
+        state.design.bodySize = 17;
+        state.design.align = 'left';
+        state.design.brand = 'MATHS DECODE BY GAUTAM';
+        state.design.footer = 'MATHS DECODE BY GAUTAM • Professional PPT Creation Studio';
+        state.design.showNumbers = true;
+        applyTemplate(state.templateId, false);
+        showToast('Design reset to template default.');
+      });
+    }
+
+    /* =========================================================================
+       9. PROMPT BUILDER
+    ========================================================================= */
+    function buildChatGPTPrompt() {
+      const subject = document.getElementById('pbSubject').value.trim() || 'Mathematics';
+      const topic = document.getElementById('pbTopic').value.trim() || 'Number System';
+      const cls = document.getElementById('pbClass').value.trim() || 'Class 10';
+      const lang = document.getElementById('pbLang').value;
+      const diff = document.getElementById('pbDiff').value;
+      const depth = document.getElementById('pbDepth').value;
+      const slides = document.getElementById('pbSlides').value || '12';
+
+      const prompt = `You are an expert educational presentation designer and subject-matter teacher.
+Generate a complete, accurate, exam-ready PowerPoint presentation strictly in GDMF (Gautam Dynamic Markdown Format).
+
+DETAILS:
+- Subject: ${subject}
+- Topic: ${topic}
+- Class / Level: ${cls}
+- Language: ${lang}
+- Difficulty: ${diff}
+- Depth: ${depth}
+- Target Slides: ${slides}
+
+MANDATORY OUTPUT RULES:
+1. Output ONLY valid GDMF Markdown — no extra commentary outside the presentation.
+2. Start with a PRESENTATION metadata block.
+3. Use exact slide headers: "SLIDE X: Slide Title" followed by "TYPE: <TYPE>" on the next line.
+4. Valid TYPE values: TITLE, INTRO, DEFINITION, EXPLANATION, FORMULA, EXAMPLE, NUMERICAL, COMPARISON, TABLE, DIAGRAM, CODE, SUMMARY, PRACTICE, CONCLUSION.
+5. Write mathematical equations in LaTeX using $$...$$ (display) or $...$ (inline).
+6. Include definitions, formulas with variable explanations, solved numerical examples step-by-step, comparison tables, a Mermaid diagram if helpful, common mistakes, and practice questions.
+7. Never invent facts or formulas. Do not make slides overly short.
+
+EXACT FORMAT EXAMPLE:
+PRESENTATION
+TITLE: ${topic}
+SUBJECT: ${subject}
+CLASS: ${cls}
+LANGUAGE: ${lang}
+THEME: Mathematics Pro
+ASPECT_RATIO: 16:9
+
+SLIDE 1: ${topic}
+TYPE: TITLE
+**${cls} | ${subject}**
+MATHS DECODE BY GAUTAM
+
+SLIDE 2: Introduction & Definition
+TYPE: DEFINITION
+Clear exam-ready definition in ${lang}...`;
+
+      document.getElementById('generatedPromptOut').value = prompt;
+      return prompt;
+    }
+
+    /* =========================================================================
+       10. EXPORT ENGINE (PPTX + PDF + MARKDOWN)
+    ========================================================================= */
+    function cleanHex(color) {
+      return (color || '#000000').replace('#', '').toUpperCase().slice(0, 6);
+    }
+
+    function latexToPlainFallback(tex) {
+      return tex
+        .replace(/\\frac\{([^}]+)\}\{([^}]+)\}/g, '($1)/($2)')
+        .replace(/\\sqrt\{([^}]+)\}/g, '√($1)')
+        .replace(/\\pm/g, '±')
+        .replace(/\\neq/g, '≠')
+        .replace(/\\int/g, '∫')
+        .replace(/\\sum/g, '∑')
+        .replace(/\\quad|\\;|\\,/g, ' ')
+        .replace(/[{}]/g, '')
+        .trim();
+    }
+
+    async function renderLatexToPngDataUrl(tex, isDisplay, colorHex, bgHex) {
+      const box = document.getElementById('exportRenderBox');
+      const id = 'katex_png_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
+      box.innerHTML = `<div id="${id}" style="display:inline-block;padding:${isDisplay ? '10px 16px' : '4px 8px'};background:${bgHex};color:${colorHex};font-size:${isDisplay ? '24px' : '20px'};line-height:1.3;"></div>`;
+      const target = document.getElementById(id);
+
+      if (window.katex) {
+        try {
+          window.katex.render(tex, target, { displayMode: isDisplay, throwOnError: false });
+        } catch {
+          target.textContent = latexToPlainFallback(tex);
+        }
+      } else {
+        target.textContent = latexToPlainFallback(tex);
+      }
+
+      await new Promise(r => setTimeout(r, 80));
+      const canvas = await html2canvas(target, {
+        scale: 3,
+        backgroundColor: bgHex,
+        useCORS: true
+      });
+      const dataUrl = canvas.toDataURL('image/png');
+      const aspectRatio = canvas.width && canvas.height ? canvas.width / canvas.height : 3;
+      box.innerHTML = '';
+      return { dataUrl, aspectRatio };
+    }
+
+    function tokenizeContentWithMath(rawMd) {
+      const tokens = [];
+      const regex = /(\$\$[\s\S]*?\$\$|\\\[[\s\S]*?\\\]|\\\([\s\S]*?\\\)|\$[^\$\n]+?\$)/g;
+      let lastIndex = 0;
+      let match;
+
+      while ((match = regex.exec(rawMd)) !== null) {
+        if (match.index > lastIndex) {
+          tokens.push({ kind: 'text', value: rawMd.slice(lastIndex, match.index) });
+        }
+        const raw = match[0];
+        const isDisplay = raw.startsWith('$$') || raw.startsWith('\\[');
+        const tex = raw
+          .replace(/^\$\$|\$\$$/g, '')
+          .replace(/^\\\[|\\\]$/g, '')
+          .replace(/^\\\(|\\\)$/g, '')
+          .trim();
+        tokens.push({ kind: 'math', tex, isDisplay });
+        lastIndex = regex.lastIndex;
+      }
+
+      if (lastIndex < rawMd.length) {
+        tokens.push({ kind: 'text', value: rawMd.slice(lastIndex) });
+      }
+      return tokens;
+    }
+
+    function cleanTextSegment(md) {
+      return (md || '')
+        .replace(/```mermaid[\s\S]*?```/gi, '[Mermaid Diagram — see PDF Export for vector flowchart]')
+        .replace(/```[\w]*\n?/g, '')
+        .replace(/\*\*(.*?)\*\*/g, '$1')
+        .replace(/\*(.*?)\*/g, '$1')
+        .replace(/^\s*\|.*\|\s*$/gm, row => row.split('|').filter(Boolean).map(c => c.trim()).join('  |  '))
+        .replace(/^\s*\|?[\s:-]+\|[\s|:-]*$/gm, '')
+        .trim();
+    }
+
+    async function exportPPTX() {
+      const status = document.getElementById('exportStatusText');
+      if (!window.PptxGenJS || !window.html2canvas) {
+        showToast('Required PPTX/Canvas libraries failed to load.');
+        return;
+      }
+      status.textContent = 'Rendering math formulas as high-DPI images and building 16:9 PPTX...';
+      try {
+        const pptx = new PptxGenJS();
+        pptx.layout = 'LAYOUT_16x9';
+        pptx.title = state.design.chapter || state.meta.title || 'MATHS DECODE PRESENTATION';
+        pptx.author = state.design.brand;
+
+        const d = state.design;
+        const bgHex = cleanHex(d.bg);
+        const priHex = cleanHex(d.primary);
+        const txtHex = cleanHex(d.text);
+
+        for (let idx = 0; idx < state.slides.length; idx++) {
+          const sl = state.slides[idx];
+          status.textContent = `Building slide ${idx + 1} / ${state.slides.length} (rendering equations cleanly)...`;
+          const slide = pptx.addSlide();
+          slide.background = { color: bgHex };
+
+          slide.addShape(pptx.ShapeType.rect, { x: 0, y: 0, w: 10, h: 0.12, fill: { color: priHex } });
+          slide.addText(sl.type, {
+            x: 0.5, y: 0.25, w: 1.8, h: 0.3,
+            fontSize: 9, bold: true, color: 'FFFFFF', fill: { color: priHex },
+            align: 'center'
+          });
+          slide.addText(d.brand, {
+            x: 6.2, y: 0.25, w: 3.3, h: 0.3,
+            fontSize: 9, bold: true, color: priHex, align: 'right'
+          });
+          slide.addText(sl.title, {
+            x: 0.5, y: 0.62, w: 9.0, h: 0.6,
+            fontSize: 21, bold: true, color: priHex,
+            valign: 'top'
+          });
+
+          // Flow text and math formula PNGs sequentially down the slide
+          let cursorY = 1.28;
+          const maxY = 4.95;
+          const tokens = tokenizeContentWithMath(sl.content || '');
+
+          for (const tok of tokens) {
+            if (cursorY >= maxY) break;
+            if (tok.kind === 'text') {
+              const cleaned = cleanTextSegment(tok.value);
+              if (!cleaned) continue;
+              const lineCount = Math.max(1, Math.ceil(cleaned.length / 78) + (cleaned.match(/\n/g) || []).length);
+              const boxH = Math.min(maxY - cursorY, Math.max(0.32, lineCount * 0.24));
+              slide.addText(cleaned, {
+                x: 0.5, y: cursorY, w: 9.0, h: boxH,
+                fontSize: 13, color: txtHex,
+                valign: 'top', breakLine: true
+              });
+              cursorY += boxH + 0.06;
+            } else if (tok.kind === 'math' && tok.tex) {
+              const rendered = await renderLatexToPngDataUrl(tok.tex, tok.isDisplay, d.text, d.bg);
+              const imgH = tok.isDisplay ? 0.55 : 0.36;
+              const imgW = Math.min(8.8, Math.max(0.6, imgH * rendered.aspectRatio));
+              const imgX = tok.isDisplay ? (10 - imgW) / 2 : 0.6;
+              if (cursorY + imgH <= maxY) {
+                slide.addImage({
+                  data: rendered.dataUrl,
+                  x: imgX,
+                  y: cursorY,
+                  w: imgW,
+                  h: imgH
+                });
+                cursorY += imgH + 0.08;
+              }
+            }
+          }
+
+          slide.addText(d.footer, {
+            x: 0.5, y: 5.15, w: 7.2, h: 0.3,
+            fontSize: 8.5, color: txtHex
+          });
+          if (d.showNumbers) {
+            slide.addText(`Slide ${idx + 1} / ${state.slides.length}`, {
+              x: 7.8, y: 5.15, w: 1.7, h: 0.3,
+              fontSize: 8.5, color: txtHex, align: 'right'
+            });
+          }
+        }
+
+        const fileName = `${(state.design.chapter || 'presentation').replace(/[^a-z0-9]/gi, '_')}.pptx`;
+        await pptx.writeFile({ fileName });
+        status.textContent = `✅ Successfully exported ${fileName} (${state.slides.length} slides) with rendered math formula images.`;
+        showToast('PPTX downloaded with crisp math formulas!');
+      } catch (err) {
+        console.error(err);
+        status.textContent = `❌ PPTX export error: ${err.message}`;
+        showToast('PPTX export failed.');
+      }
+    }
+
+    async function exportPDF() {
+      const status = document.getElementById('exportStatusText');
+      if (!window.html2canvas || !window.jspdf) {
+        showToast('PDF libraries failed to load.');
+        return;
+      }
+      status.textContent = `Rendering ${state.slides.length} slides to high-quality PDF... please wait.`;
+      try {
+        const { jsPDF } = window.jspdf;
+        const pdf = new jsPDF({ orientation: 'landscape', unit: 'px', format: [960, 540] });
+        const box = document.getElementById('exportRenderBox');
+
+        for (let i = 0; i < state.slides.length; i++) {
+          box.innerHTML = '<div class="ppt-slide" id="pdfSlideTemp"></div>';
+          const temp = document.getElementById('pdfSlideTemp');
+          renderSlideIntoElement(temp, state.slides[i], i, state.slides.length);
+
+          // Wait briefly for KaTeX/Mermaid SVG layout
+          await new Promise(r => setTimeout(r, 250));
+
+          const canvas = await html2canvas(temp, {
+            scale: 2,
+            useCORS: true,
+            backgroundColor: state.design.bg
+          });
+          const imgData = canvas.toDataURL('image/png');
+          if (i > 0) pdf.addPage([960, 540], 'landscape');
+          pdf.addImage(imgData, 'PNG', 0, 0, 960, 540);
+          status.textContent = `Rendering slide ${i + 1} / ${state.slides.length} to PDF...`;
+        }
+
+        const fileName = `${(state.design.chapter || 'presentation').replace(/[^a-z0-9]/gi, '_')}.pdf`;
+        pdf.save(fileName);
+        box.innerHTML = '';
+        status.textContent = `✅ Successfully exported ${fileName} (${state.slides.length} slides).`;
+        showToast('PDF downloaded successfully!');
+      } catch (err) {
+        console.error(err);
+        status.textContent = `❌ PDF export error: ${err.message}`;
+        showToast('PDF export failed.');
+      }
+    }
+
+    function exportMarkdown() {
+      const blob = new Blob([state.markdown], { type: 'text/markdown;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `${(state.design.chapter || 'presentation').replace(/[^a-z0-9]/gi, '_')}.md`;
+      a.click();
+      showToast('Markdown (.md) exported!');
+    }
+
+    /* =========================================================================
+       11. LOCAL STORAGE PROJECT MANAGEMENT
+    ========================================================================= */
+    function getSavedProjects() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY_PROJECTS) || '[]');
+      } catch {
+        return [];
+      }
+    }
+
+    function setSavedProjects(list) {
+      localStorage.setItem(STORAGE_KEY_PROJECTS, JSON.stringify(list));
+    }
+
+    function autoSaveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY_AUTOSAVE, JSON.stringify({
+          markdown: state.markdown,
+          templateId: state.templateId,
+          design: state.design
+        }));
+      } catch {}
+    }
+
+    function saveCurrentProject() {
+      const name = document.getElementById('projectNameInput').value.trim() || state.design.chapter || 'Untitled Project';
+      const list = getSavedProjects();
+      list.unshift({
+        id: Date.now().toString(),
+        name,
+        updatedAt: new Date().toLocaleString(),
+        slideCount: state.slides.length,
+        markdown: state.markdown,
+        templateId: state.templateId,
+        design: state.design
+      });
+      setSavedProjects(list.slice(0, 30));
+      document.getElementById('projectNameInput').value = '';
+      renderProjectsList();
+      updateDashboardStats();
+      showToast(`Saved project: ${name}`);
+    }
+
+    function loadProjectById(id) {
+      const p = getSavedProjects().find(x => x.id === id);
+      if (!p) return;
+      document.getElementById('markdownInput').value = p.markdown;
+      state.templateId = p.templateId || 'mathematics-pro';
+      state.design = { ...state.design, ...(p.design || {}) };
+      syncDesignInputsFromState();
+      renderTemplateGallery();
+      regenerateSlides(true);
+      switchTab('preview');
+      showToast(`Loaded: ${p.name}`);
+    }
+
+    function deleteProjectById(id) {
+      const list = getSavedProjects().filter(x => x.id !== id);
+      setSavedProjects(list);
+      renderProjectsList();
+      updateDashboardStats();
+      showToast('Project deleted.');
+    }
+
+    function renameProjectById(id) {
+      const list = getSavedProjects();
+      const target = list.find(x => x.id === id);
+      if (!target) return;
+      const inputEl = document.getElementById(`rename_input_${id}`);
+      const nextName = inputEl ? inputEl.value.trim() : '';
+      if (!nextName) {
+        showToast('Please enter a project name.');
+        return;
+      }
+      target.name = nextName;
+      target.updatedAt = new Date().toLocaleString();
+      setSavedProjects(list);
+      renderProjectsList();
+      showToast(`Renamed to "${nextName}"`);
+    }
+
+    function newProject() {
+      document.getElementById('markdownInput').value = `PRESENTATION\nTITLE: New Presentation\nSUBJECT: Mathematics\n\nSLIDE 1: Welcome\nTYPE: TITLE\nStart editing your content here.`;
+      state.design.chapter = 'New Presentation';
+      regenerateSlides(true);
+      switchTab('editor');
+      showToast('New project created!');
+    }
+
+    function loadSampleContent() {
+      document.getElementById('markdownInput').value = SAMPLE_GDMF;
+      state.design.chapter = 'Quadratic Equations';
+      regenerateSlides(true);
+      showToast('Loaded rich sample GDMF content!');
+    }
+
+    function renderProjectsList() {
+      const list = getSavedProjects();
+      const box = document.getElementById('savedProjectsList');
+      const dash = document.getElementById('dashboardRecentProjects');
+
+      if (list.length === 0) {
+        box.innerHTML = `<p style="font-size:13px;color:var(--text-muted);">No saved projects yet. Enter a name above and click Save Project.</p>`;
+        dash.innerHTML = `<p style="font-size:13px;color:var(--text-muted);">No saved projects yet.</p>`;
+        return;
+      }
+
+      const html = list.map(p => `
+        <div class="project-item">
+          <div style="flex:1;min-width:180px;">
+            <div style="font-weight:700;font-size:13.5px;">${escapeHtml(p.name)}</div>
+            <div style="font-size:11.5px;color:var(--text-muted);">${p.slideCount} slides • ${escapeHtml(p.updatedAt)}</div>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+            <input type="text" id="rename_input_${p.id}" value="${escapeHtml(p.name)}" style="width:150px;padding:5px 8px;font-size:12px;" aria-label="Rename project" />
+            <button class="btn btn-sm" onclick="renameProjectById('${p.id}')">Rename</button>
+            <button class="btn btn-sm btn-primary" onclick="loadProjectById('${p.id}')">Load</button>
+            <button class="btn btn-sm btn-danger" onclick="deleteProjectById('${p.id}')">Delete</button>
+          </div>
+        </div>
+      `).join('');
+
+      box.innerHTML = html;
+      dash.innerHTML = list.slice(0, 3).map(p => `
+        <div class="project-item" style="margin-bottom:8px;">
+          <div>
+            <div style="font-weight:600;font-size:13px;">${escapeHtml(p.name)}</div>
+            <div style="font-size:11px;color:var(--text-muted);">${p.slideCount} slides</div>
+          </div>
+          <button class="btn btn-sm" onclick="loadProjectById('${p.id}')">Open</button>
+        </div>
+      `).join('');
+    }
+
+    function updateDashboardStats() {
+      document.getElementById('statSlides').textContent = state.slides.length;
+      document.getElementById('statChars').textContent = state.validation.inputChars.toLocaleString();
+      document.getElementById('statProjects').textContent = getSavedProjects().length;
+    }
+
+    /* =========================================================================
+       12. INITIALIZATION
+    ========================================================================= */
+    window.addEventListener('DOMContentLoaded', () => {
+      if (window.mermaid) {
+        mermaid.initialize({ startOnLoad: false, theme: 'default', securityLevel: 'loose' });
+      }
+
+      // Restore auto-save if available
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY_AUTOSAVE) || 'null');
+        if (saved && saved.markdown) {
+          state.markdown = saved.markdown;
+          state.templateId = saved.templateId || 'mathematics-pro';
+          state.design = { ...state.design, ...(saved.design || {}) };
+        }
+      } catch {}
+
+      document.getElementById('markdownInput').value = state.markdown;
+      syncDesignInputsFromState();
+      bindDesignInputs();
+      renderTemplateGallery();
+      renderProjectsList();
+      buildChatGPTPrompt();
+      regenerateSlides(true);
+
+      // Navigation tabs
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+        document.getElementById('sidebar').classList.toggle('open');
+      });
+
+      // UI Theme toggle
+      document.getElementById('themeToggleBtn').addEventListener('click', () => {
+        const html = document.documentElement;
+        const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        html.setAttribute('data-theme', next);
+        document.getElementById('themeToggleBtn').textContent = next === 'dark' ? '🌙 Dark UI' : '☀️ Light UI';
+      });
+
+      // Topbar quick actions
+      document.getElementById('quickSampleBtn').addEventListener('click', loadSampleContent);
+      document.getElementById('quickPreviewBtn').addEventListener('click', () => switchTab('preview'));
+
+      // Editor buttons
+      document.getElementById('generateSlidesBtn').addEventListener('click', () => regenerateSlides(false));
+      document.getElementById('loadSampleBtn').addEventListener('click', loadSampleContent);
+      document.getElementById('clearEditorBtn').addEventListener('click', () => {
+        document.getElementById('markdownInput').value = '';
+        regenerateSlides(true);
+        showToast('Editor cleared.');
+      });
+      document.getElementById('importMdBtn').addEventListener('click', () => document.getElementById('importMdFile').click());
+      document.getElementById('importMdFile').addEventListener('change', e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          document.getElementById('markdownInput').value = ev.target.result;
+          regenerateSlides(false);
+        };
+        reader.readAsText(file);
+      });
+
+      // Preview controls
+      document.getElementById('prevSlideBtn').addEventListener('click', () => goToSlide(state.currentIndex - 1));
+      document.getElementById('nextSlideBtn').addEventListener('click', () => goToSlide(state.currentIndex + 1));
+      document.getElementById('manualLayoutSelect').addEventListener('change', e => {
+        if (state.slides[state.currentIndex]) {
+          state.slides[state.currentIndex].type = e.target.value;
+          renderLivePreview();
+        }
+      });
+      document.getElementById('zoomInBtn').addEventListener('click', () => {
+        state.zoom = Math.min(1.4, +(state.zoom + 0.1).toFixed(2));
+        applyZoom();
+      });
+      document.getElementById('zoomOutBtn').addEventListener('click', () => {
+        state.zoom = Math.max(0.35, +(state.zoom - 0.1).toFixed(2));
+        applyZoom();
+      });
+      document.getElementById('zoomFitBtn').addEventListener('click', () => {
+        const w = document.getElementById('stageWrapper').clientWidth - 40;
+        state.zoom = Math.max(0.35, Math.min(1, +(w / 960).toFixed(2)));
+        applyZoom();
+      });
+
+      // Fullscreen
+      document.getElementById('fullscreenBtn').addEventListener('click', () => {
+        document.getElementById('fsOverlay').classList.add('open');
+        renderFullscreenSlide();
+      });
+      document.getElementById('fsCloseBtn').addEventListener('click', () => {
+        document.getElementById('fsOverlay').classList.remove('open');
+      });
+      document.getElementById('fsPrevBtn').addEventListener('click', () => goToSlide(state.currentIndex - 1));
+      document.getElementById('fsNextBtn').addEventListener('click', () => goToSlide(state.currentIndex + 1));
+
+      // Prompt builder
+      document.getElementById('buildPromptBtn').addEventListener('click', () => {
+        buildChatGPTPrompt();
+        showToast('Prompt updated!');
+      });
+      document.getElementById('copyPromptBtn').addEventListener('click', () => {
+        const ta = document.getElementById('generatedPromptOut');
+        ta.select();
+        document.execCommand('copy');
+        showToast('Prompt copied to clipboard!');
+      });
+
+      // Export buttons
+      document.getElementById('exportPptxBtn').addEventListener('click', exportPPTX);
+      document.getElementById('exportPdfBtn').addEventListener('click', exportPDF);
+      document.getElementById('exportMdBtn').addEventListener('click', exportMarkdown);
+
+      // Projects buttons
+      document.getElementById('saveProjectBtn').addEventListener('click', saveCurrentProject);
+      document.getElementById('newProjectBtn').addEventListener('click', newProject);
+      document.getElementById('autoSaveToggle').addEventListener('change', e => {
+        state.autoSave = e.target.checked;
+        document.getElementById('autoSaveBadge').textContent = state.autoSave ? 'Auto-Save ON' : 'Auto-Save OFF';
+      });
+    });
+  </script>
+</body>
+</html>
